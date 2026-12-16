@@ -24,11 +24,23 @@ jobs:
       - name: Extract project ZIP
         run: unzip -o DaftarYarAndroidProject.zip -d extracted
 
+      - name: Fix Java and Kotlin targets
+        working-directory: extracted/DaftarYarAndroidProject
+        run: |
+          FILE="app/build.gradle"
+          if [ -f "$FILE" ]; then
+            sed -i 's/JVM_1_8/JVM_17/g; s/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g; s/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
+            sed -i '/compileOptions {/,/}/ s/VERSION_1_8/VERSION_17/g' "$FILE"
+          fi
+          FILE="app/build.gradle.kts"
+          if [ -f "$FILE" ]; then
+            sed -i 's/JVM_1_8/JVM_17/g; s/JvmTarget.JVM_1_8/JvmTarget.JVM_17/g; s/VERSION_1_8/VERSION_17/g' "$FILE"
+          fi
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.9'
-          build-root-directory: extracted/DaftarYarAndroidProject
 
       - name: Build APK
         working-directory: extracted/DaftarYarAndroidProject
