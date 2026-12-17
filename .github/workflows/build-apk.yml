@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - main
+      - daftaryar-clean-rebuild
 
 jobs:
   build:
@@ -29,7 +30,7 @@ jobs:
         run: |
           FILE="app/build.gradle"
           if [ -f "$FILE" ]; then
-            sed -i 's/JVM_1_8/JVM_17/g; s/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g; s/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
+            sed -i 's/JVM_1_8/JVM_17/g; s/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
             sed -i '/compileOptions {/,/}/ s/VERSION_1_8/VERSION_17/g' "$FILE"
           fi
           FILE="app/build.gradle.kts"
